@@ -39,5 +39,5 @@ with TemporaryDirectory(dir=".") as tmp:
     path.write_text(src.replace("endmodule", properties+"\nendmodule"))
     subprocess.run(["yowasp-yosys", "-p",
         f"read_verilog -formal -sv {path}; prep -top tt_um_aadams_pinseq; "
-        "chformal -lower; opt_clean; sat -seq 24 -set-at 1 rst_n 0 -prove-asserts -verify"],
+        "async2sync; chformal -lower; dffunmap; opt_clean; sat -seq 24 -set-at 1 rst_n 0 -prove-asserts -verify"],
         check=True)
