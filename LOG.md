@@ -36,3 +36,7 @@ Added a standalone trace interpreter that models loop cycle cost and sample posi
 ## E06 · Move checking to the pins
 
 [Compiler run](https://github.com/aadams2006/PinSeq/actions/runs/51386913176) passed. The generated workloads used 45,436 literal words and 15,529 packed words. The repeated Manchester byte used three words instead of sixteen. All 1,792 UART frames matched. This result covers the compiler and its interpreter, so the next check uses actual RTL. The new cocotb bench drives the host strobes and peer pins directly. It checks the SPI capture edge for each mode, an LSB-first UART sender, I2C byte read/write and the early STOP path, a real hardware loop, full memory, bad branch and empty start.
+
+### E06 failure and correction
+
+[First peer test](https://github.com/aadams2006/PinSeq/actions/runs/51387217902) observed RX=44 after an acknowledged write of 0x96. That is the low byte of 0x96 shifted left with the ACK. The compiler had passed the sample flag as output data and the SCL wait flag as sample. Every bit was captured and the high time ignored clock stretching. Changed to keyword arguments. Added checks for exactly 2 write samples, 9 read samples, 19 guarded high phases including STOP and zero drive values. The original probe uses a separate baseline generator, explaining why its test passed.

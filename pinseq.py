@@ -136,7 +136,7 @@ def i2c(address, data=None, read=False, fast=False):
         nonlocal old
         mask = 0 if bit else 4
         out.extend([event(3, old|2), event(lo-3,mask|2),
-                    event(high,mask,sample,True)])
+                    event(high,mask,sample=sample,scl=True)])
         old = mask
 
     for bit in bits(2*address+int(read)):
