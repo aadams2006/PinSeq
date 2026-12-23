@@ -32,6 +32,10 @@ jobs:
           vvp /tmp/pinseq
           iverilog -g2012 -s stress -o /tmp/stress src/project.v stress.sv
           vvp /tmp/stress
+          python examples.py rx > receive.hex
+          test "$(wc -l < receive.hex)" -eq 9
+          iverilog -g2012 -s drift -o /tmp/drift src/project.v drift.sv
+          vvp /tmp/drift
 
       - name: Run tests
         run: |
