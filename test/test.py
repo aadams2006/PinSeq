@@ -20,12 +20,12 @@ async def pulse(dut):
     dut.rst_n.value = 1
     await drive(0)
     for word in [(7 << 10) | 0x111, 0x10]:
-        for i in range(4):
+        for i in range(5):
             d = word >> (5*i) & 31
             await drive(d)
             await drive(d|32)
             await drive(d)
-    await drive(64, 1)
+    await drive(64, 3)
     for _ in range(8):
         assert int(dut.uio_oe.value) & 15 == 1
         assert int(dut.uio_out.value) & 1

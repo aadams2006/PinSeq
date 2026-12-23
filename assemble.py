@@ -1,7 +1,7 @@
 """Each event is (cycles, output enable, value, sample, wait_high)."""
 def assemble(events):
-    if not 1 <= len(events) <= 32:
-        raise ValueError("Need 1..32 events")
+    if not 1 <= len(events) <= 64:
+        raise ValueError("Need 1..64 events")
     for cycles, oe, data, sample, wait in events:
         if not (1 <= cycles <= 1024 and 0 <= oe < 16 and 0 <= data < 16
                 and sample in (0,1) and wait in (0,1)):
@@ -35,4 +35,4 @@ def probe(address):
 if __name__ == '__main__':
     from pathlib import Path
     for name,events in [('uart',uart(0x53)),('spi',spi(0x96)),('probe',probe(0x50))]:
-        Path(name+'.hex').write_text(''.join(f'{w:05x}\n' for w in assemble(events)))
+        Path(name+'.hex').write_text(''.join(f'{w:07x}\n' for w in assemble(events)))

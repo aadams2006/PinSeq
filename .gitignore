@@ -2,3 +2,7 @@ obj_dir/
 *.hex
 __pycache__/
 .venv/
+test/sim_build/
+test/results.xml
+test/*.fst
+test/*.vcd

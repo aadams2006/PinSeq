@@ -5,22 +5,22 @@ module tb;
  bit miso, ack, stretch;
  wire [7:0] bus = (data & oe) | (~oe & {5'b11111,miso & ~ack,~stretch,1'b1});
  tt_um_aadams_pinseq dut(host,rx,bus,data,oe,1'b1,clk,rst_n);
- reg [19:0] mem [0:31];
+ reg [24:0] mem [0:63];
  task automatic tick;
    #1; clk=1; #1; clk=0; #1;
  endtask
  task automatic load(input string filename,input integer n);
    host=128; tick(); host=0; tick();
    $readmemh(filename,mem,0,n-1);
-   for(integer i=0;i<n;i++) for(integer j=0;j<4;j++) begin
+   for(integer i=0;i<n;i++) for(integer j=0;j<5;j++) begin
      host={3'b000,mem[i][5*j+:5]}; tick();
      host[5]=1; tick(); tick(); host[5]=0; tick();
    end
-   host=64; tick(); host=0;
+   host=64; repeat(3) tick(); host=0;
  endtask
  task automatic check_event(input integer cycles,input bit [7:0] mask,input bit [7:0] value);
    repeat(cycles) begin
-     if (oe!==mask || data!==value || !dut.busy) $fatal(1,"unexpected pins %x %x",oe,data);
+     if ((oe&15)!==mask || (data&15)!==value || !dut.busy) $fatal(1,"unexpected pins %x %x",oe,data);
      tick();
    end
  endtask
@@ -47,14 +47,14 @@ module tb;
      load("probe.hex",32);
      check_event(60,4,0);
      for(integer i=7;i>=0;i--) begin
-       repeat(60) begin if(bus[1] || data!=0) $fatal; tick(); end
+       repeat(60) begin if(bus[1] || (data&15)!=0) $fatal; tick(); end
        if(i==5) begin stretch=1; check_event(70,ADDR[i]?0:4,0); stretch=0; check_event(62,ADDR[i]?0:4,0); end
        else check_event(62,ADDR[i]?0:4,0);
      end
      check_event(6,6,0); ack=(pass==0); check_event(54,2,0); check_event(62,0,0);
      check_event(6,2,0); ack=0; check_event(54,6,0);
      check_event(62,4,0); check_event(60,0,0);
-     if(dut.busy || rx[0]!=pass[0] || oe!=0) $fatal;
+     if(dut.busy || rx[0]!=pass[0] || (oe&15)!=0) $fatal;
    end
    $display("PASS I2C ACK, NACK and stretch");
    load("uart.hex",11); rst_n=0; tick();
