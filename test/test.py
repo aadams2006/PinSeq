@@ -116,7 +116,7 @@ async def protocols(dut):
         await clock(104)
     assert done() == 0xca  # 0x53 arrives least significant bit first
 
-    for read, reject, fast in [(False,False,False),(True,False,True),(False,True,True)]:
+    for read, reject, fast in [(False,False,False),(True,False,True),(False,True,True),(True,True,False)]:
         await load(p.i2c(0x50,None if read else 0x96,read,fast))
         last = 1
         rises = []
@@ -130,7 +130,7 @@ async def protocols(dut):
             peer = 1
             if pos == 8 or (pos == 17 and not read):
                 peer = int(reject)
-            if read and 9 <= pos <= 16:
+            if read and not reject and 9 <= pos <= 16:
                 peer = (0xb6 >> (16-pos)) & 1
             if scl and not last:
                 rises.append(int(not (oe & 4)) & peer)
@@ -144,7 +144,10 @@ async def protocols(dut):
         if not reject:
             assert rises[9:17] == p.bits(0xb6 if read else 0x96)
             assert rises[17] == int(read)
-        assert done() == (1 if reject else 0xb6 if read else 0)
+        if read and reject:
+            assert out() & 48 == 32
+        else:
+            assert done() == (1 if reject else 0xb6 if read else 0)
         assert int(dut.uio_oe.value) & 15 == 0
 
     await load([p.event(1)]*64)

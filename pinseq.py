@@ -145,10 +145,22 @@ def i2c(address, data=None, read=False, fast=False):
     if read or data is not None:
         guard = len(out)
         out.append(0)
-        for bit in ([1]*8 if read else bits(data)):
-            pulse(bit,read)
-        pulse(1,not read)
-        out[guard] = branch(len(out),1)
+        if read:
+            # Distinguish a refused address from a legitimate byte 0x01.
+            # Address ACK skips the error epilogue. NACK issues STOP then
+            # deliberately takes the out-of-image trap (this image is <64).
+            out[guard] = branch(guard+6,0)
+            out.extend([event(3,2),event(lo-3,6),event(high,4,scl=True),
+                        event(lo),branch(63,1)])
+            # SDA stays released from address ACK through the final NACK.
+            for i in range(9):
+                out.extend([event(lo,2),event(high,sample=i<8,scl=True)])
+            assert len(out)+4 < 64
+        else:
+            for bit in bits(data):
+                pulse(bit)
+            pulse(1,True)
+            out[guard] = branch(len(out),1)
     return fit(out + [event(3,2),event(lo-3,6),event(high,4,scl=True),event(lo)])
 
 

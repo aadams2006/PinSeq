@@ -49,10 +49,10 @@ def verify():
                 expected.extend([(16|bit,False)]*n)
             assert expand(tx(byte,rate)) == expected
     assert len(images["manchester"]) == 3
-    assert len(images["write"]) == len(images["read"]) == 60
+    assert len(images["write"]) == 60 and len(images["read"]) == 56
     for name,count in [("read",9),("write",2)]:
         assert sum(bool(w & 256) for w in images[name]) == count
-        assert sum(bool(w & 512) for w in images[name]) == 19
+        assert sum(bool(w & 512) for w in images[name]) == (20 if name == "read" else 19)
         assert all(w & 15 == 0 for w in images[name])
     assert len(fit([0]*64)) == 64
     for bad in [[],[0]*65,[-1],[1<<25]]:
