@@ -40,3 +40,9 @@ Added a standalone trace interpreter that models loop cycle cost and sample posi
 ### E06 failure and correction
 
 [First peer test](https://github.com/aadams2006/PinSeq/actions/runs/51387217902) observed RX=44 after an acknowledged write of 0x96. That is the low byte of 0x96 shifted left with the ACK. The compiler had passed the sample flag as output data and the SCL wait flag as sample. Every bit was captured and the high time ignored clock stretching. Changed to keyword arguments. Added checks for exactly 2 write samples, 9 read samples, 19 guarded high phases including STOP and zero drive values. The original probe uses a separate baseline generator, explaining why its test passed.
+
+[Corrected peer run](https://github.com/aadams2006/PinSeq/actions/runs/51387455349) passed both the pulse and protocol tests.
+
+## E07 · Separate hardware stress from compiler checks
+
+Generate 1,000 transactions directly from xorshift32 seed 0x1234abcd in stress.sv. Compare every pin interval against its input event, including changing direction masks and RX shift history. Leave P2 as input with a constant peer value per interval. Require at least three cycles per interval so the sample sees the new level. Separately run an intentional self-loop for the full watchdog duration. Check the final busy cycle, released pins on timeout, a 65th word and a partial start. Use Icarus in CI to keep the long watchdog test independent of Python callback overhead.

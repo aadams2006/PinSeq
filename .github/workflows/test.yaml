@@ -30,6 +30,8 @@ jobs:
           python assemble.py
           iverilog -g2012 -s tb -o /tmp/pinseq src/project.v tb.sv
           vvp /tmp/pinseq
+          iverilog -g2012 -s stress -o /tmp/stress src/project.v stress.sv
+          vvp /tmp/stress
 
       - name: Run tests
         run: |
