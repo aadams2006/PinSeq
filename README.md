@@ -8,6 +8,12 @@
 
 Designed for the [Jane Street protocol emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) using the [Tiny Tapeout IHP template](https://github.com/TinyTapeout/ttihp-verilog-template) and the 8×4 CMOS5L floorplan. The nominal clock is 12 MHz. [Physical build and precheck](https://github.com/aadams2006/PinSeq/actions/runs/51386103730) · [Programming manual](docs/programming.md) · [Experiments and failures](LOG.md) · [Datasheet](docs/info.md)
 
+**Physical verification passed.** The [64-word build](https://github.com/aadams2006/PinSeq/actions/runs/51386103730) passed GDS generation, a gate-level smoke test and Tiny Tapeout precheck. The checked RTL is [57563e4](https://github.com/aadams2006/PinSeq/commit/57563e4c47e06546259c569cd8d7651c5ff80d0f). Later commits add software, tests and documentation. See [the measured comparison](LOG.md) for both layouts.
+
+[Submission archive](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17691230301) · [Layout render](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17689623427) · [Precheck reports](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17695545635) · [Gate test output](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17690827607)
+
+GitHub may require sign-in for downloads. Artifacts expire. The GDS workflow can regenerate them.
+
 ## Try a program
 
 Python 3.11 or newer is sufficient for compilation. No third-party packages or hardware are needed for the first three commands.

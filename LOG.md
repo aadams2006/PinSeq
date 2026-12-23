@@ -100,3 +100,9 @@ Both jobs used the IHP CMOS5L 8×4 allocation and a clock constraint of 83.33 ns
 More storage and a wider ISA increased routing demand. The new implementation used about 2.48 times the placed cell area and 3.39 times the wire length. The two revisions differ in several ways, so this is not an isolated measure of RAM cost. The floorplan still has headroom. The design retains flip-flops to avoid macro power integration and keep one-cycle control transfers. Clock figures come from the post-route Possible Clock Frequencies table. They do not include an external board timing guarantee. Firmware is calibrated for 12 MHz.
 
 The [64-word gate simulation](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/job/158812318250) passed test.pulse, one test over 11,875.09 ns of simulated time. Only the initial pulse, RX and clear sequence ran on the netlist. See the [physical run](https://github.com/aadams2006/PinSeq/actions/runs/51386103730) for the submission archive, render, logs and gate-level results. GitHub retains workflow artifacts for a limited period.
+
+## E14 · Precheck and release evidence
+
+Both the [baseline precheck](https://github.com/aadams2006/PinSeq/actions/runs/51385741255/job/158805624982) and the [64-word precheck](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/job/158812318328) passed. The 64-word KLayout main table ran for 2,978.91 seconds. The final log explicitly reports a pass for tt_um_aadams_pinseq.gds. All three jobs in [the physical workflow](https://github.com/aadams2006/PinSeq/actions/runs/51386103730) completed successfully.
+
+The 64-word run is the source of the archive linked in the README. The RTL, source list, configuration and physical workflow are unchanged since that run. Physical checks do not establish silicon functionality. No fabrication order or contest submission was made.
