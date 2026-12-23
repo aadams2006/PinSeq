@@ -76,3 +76,7 @@ Sweep the external transmitter from −8% to +8% baud offset in 1% steps, four s
 ![UART sweep](docs/drift.svg)
 
 The standard Tiny Tapeout documentation job now builds the datasheet on metadata changes. The shell regression script shares the exact same commands with CI.
+
+## E12 · Reproducibility review
+
+The [shared regression script](https://github.com/aadams2006/PinSeq/actions/runs/51389795320) and [Tiny Tapeout datasheet](https://github.com/aadams2006/PinSeq/actions/runs/51389795175) passed. Added links between each result and its test layer, explicitly separating the initial gate smoke test from later RTL peer coverage. The host binding is portable and has only been exercised with a mock. Board instructions are a proposed procedure.
