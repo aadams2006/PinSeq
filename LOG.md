@@ -32,3 +32,7 @@ The compressor minimizes word count over literal events and flat repeated blocks
 ## E05 · Verify timing and compression
 
 Added a standalone trace interpreter that models loop cycle cost and sample positions. Seed 20261223 generates 2,000 repeated workloads, each followed by a compressible suffix to exercise relocated targets and loop counter reuse. These are repeat-heavy inputs, not a prediction of average memory savings. Check 256 UART bytes at seven baud rates against the half-clock phase bound. Also run the original directed SystemVerilog bench in Icarus alongside the cocotb signal test. GitHub's original RTL smoke test passed for both hardware revisions. The local executor disconnected during cocotb setup. Subsequent tests run in GitHub Actions.
+
+## E06 · Move checking to the pins
+
+[Compiler run](https://github.com/aadams2006/PinSeq/actions/runs/51386913176) passed. The generated workloads used 45,436 literal words and 15,529 packed words. The repeated Manchester byte used three words instead of sixteen. All 1,792 UART frames matched. This result covers the compiler and its interpreter, so the next check uses actual RTL. The new cocotb bench drives the host strobes and peer pins directly. It checks the SPI capture edge for each mode, an LSB-first UART sender, I2C byte read/write and the early STOP path, a real hardware loop, full memory, bad branch and empty start.
