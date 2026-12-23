@@ -24,18 +24,7 @@ jobs:
         run: pip install -r test/requirements.txt
 
       - name: Check timing compiler and examples
-        run: |
-          python examples.py
-          python verify.py
-          python assemble.py
-          iverilog -g2012 -s tb -o /tmp/pinseq src/project.v tb.sv
-          vvp /tmp/pinseq
-          iverilog -g2012 -s stress -o /tmp/stress src/project.v stress.sv
-          vvp /tmp/stress
-          python examples.py rx > receive.hex
-          test "$(wc -l < receive.hex)" -eq 9
-          iverilog -g2012 -s drift -o /tmp/drift src/project.v drift.sv
-          vvp /tmp/drift
+        run: sh regress.sh
 
       - name: Run tests
         run: |

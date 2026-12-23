@@ -70,3 +70,9 @@ Added host.py with bus callbacks so the driver makes no assumptions about a boar
 ## E11 · UART clock mismatch
 
 Sweep the external transmitter from −8% to +8% baud offset in 1% steps, four start phases and five bytes (00, FF, 55, AA, 53 hex). Replay the same compiled RX program for all 340 cases. Drive transitions independently of the receiver clock. Simulation uses a scaled 10,000 ps clock and rounds each remote bit period once. Require every test within ±4% to pass before seeing results. The final data center is 8.5 bit periods from the start. A 4% mismatch consumes about 0.34 bit of a half-bit margin. Test the wider range to reveal failure rather than hiding it. Payload matches alone do not imply stop or framing checks.
+
+[UART sweep](https://github.com/aadams2006/PinSeq/actions/runs/51389371950) met the ±4% criterion. Every tested byte matched at the sampled offsets from −5% through +5%. At −6% eight matched. At +6% eleven matched. This is a deterministic grid, not a guaranteed tolerance or bit error rate. Some repeated bits mask a shifted sample. The CSV and chart use actual simulator output.
+
+![UART sweep](docs/drift.svg)
+
+The standard Tiny Tapeout documentation job now builds the datasheet on metadata changes. The shell regression script shares the exact same commands with CI.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" role="img" aria-label="UART payload matches in 20 trials per baud offset">
+<rect width="940" height="340" rx="8" fill="#102336"/>
+<g fill="#ecf4f3" font-family="monospace">
+<text x="32" y="36" font-size="20">UART RX  /  Correct payloads per 20 trials</text>
+<text x="32" y="61" font-size="13" fill="#b8ccda">115200 baud reference   ·   4 start phases × 5 bytes per offset</text>
+<path d="M40 261H899 M40 181H899 M40 101H899" stroke="#476074"/>
+<g text-anchor="middle" font-size="14">
+<rect x="46" y="197" height="64" width="36" fill="#ffb782"/><text x="64" y="190">8</text><text x="64" y="285">-8%</text>
+<rect x="96" y="197" height="64" width="36" fill="#ffb782"/><text x="114" y="190">8</text><text x="114" y="285">-7%</text>
+<rect x="146" y="197" height="64" width="36" fill="#ffb782"/><text x="164" y="190">8</text><text x="164" y="285">-6%</text>
+<rect x="196" y="101" height="160" width="36" fill="#5fd9be"/><text x="214" y="94">20</text><text x="214" y="285">-5%</text>
+<rect x="246" y="101" height="160" width="36" fill="#5fd9be"/><text x="264" y="94">20</text><text x="264" y="285">-4%</text>
+<rect x="296" y="101" height="160" width="36" fill="#5fd9be"/><text x="314" y="94">20</text><text x="314" y="285">-3%</text>
+<rect x="346" y="101" height="160" width="36" fill="#5fd9be"/><text x="364" y="94">20</text><text x="364" y="285">-2%</text>
+<rect x="396" y="101" height="160" width="36" fill="#5fd9be"/><text x="414" y="94">20</text><text x="414" y="285">-1%</text>
+<rect x="446" y="101" height="160" width="36" fill="#5fd9be"/><text x="464" y="94">20</text><text x="464" y="285">0%</text>
+<rect x="496" y="101" height="160" width="36" fill="#5fd9be"/><text x="514" y="94">20</text><text x="514" y="285">+1%</text>
+<rect x="546" y="101" height="160" width="36" fill="#5fd9be"/><text x="564" y="94">20</text><text x="564" y="285">+2%</text>
+<rect x="596" y="101" height="160" width="36" fill="#5fd9be"/><text x="614" y="94">20</text><text x="614" y="285">+3%</text>
+<rect x="646" y="101" height="160" width="36" fill="#5fd9be"/><text x="664" y="94">20</text><text x="664" y="285">+4%</text>
+<rect x="696" y="101" height="160" width="36" fill="#5fd9be"/><text x="714" y="94">20</text><text x="714" y="285">+5%</text>
+<rect x="746" y="173" height="88" width="36" fill="#ffb782"/><text x="764" y="166">11</text><text x="764" y="285">+6%</text>
+<rect x="796" y="229" height="32" width="36" fill="#ffb782"/><text x="814" y="222">4</text><text x="814" y="285">+7%</text>
+<rect x="846" y="229" height="32" width="36" fill="#ffb782"/><text x="864" y="222">4</text><text x="864" y="285">+8%</text>
+<text x="470" y="318">Transmitter baud offset relative to receiver</text>
+</g></g></svg>
