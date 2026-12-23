@@ -58,3 +58,9 @@ The [first symbolic run](https://github.com/aadams2006/PinSeq/actions/runs/51388
 ## E09 · Remove ambiguous read status
 
 Inspection showed a rejected read address and a successful read of byte 0x01 both returned RX=1. A write has a spare status bit but a read uses all eight. The read program now branches around a STOP-and-fault path on ACK. A rejected address releases the bus before deliberately targeting unloaded slot 63. This uses the controller's existing fault mechanism and requires the standalone 56-word image. Do not append words to that image. The read phase can merge low periods because SDA stays released. That saves nine words, giving room for the five-word error path. The verifier counts both static STOP guards, while the peer observes only one per execution.
+
+[Bounded SAT](https://github.com/aadams2006/PinSeq/actions/runs/51388323800) passed after normalizing clocked checks. [Read rejection regression](https://github.com/aadams2006/PinSeq/actions/runs/51388554617) passed with a peer refusing the read address.
+
+## E10 · Host and remaining waveforms
+
+Added host.py with bus callbacks so the driver makes no assumptions about a board's pin numbering. A two-microsecond guard is 24 clocks at the intended rate. Check echo on both phases, handle programs shorter than a host poll, and bound host polling separately from the hardware watchdog. A mock reconstructs transmitted words and tests a short completion. No physical host has been connected. Added black-box timing checks for the six-clock TAP reset/idle sequence and a 24-bit LED stream including the full low reset period.

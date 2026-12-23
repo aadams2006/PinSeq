@@ -27,6 +27,16 @@ def expand(image):
 
 
 def verify():
+    from host import PinSeq
+    writes = []
+    host = PinSeq(writes.append,lambda: (writes[-1] & 32)*2 if writes else 0,
+                  lambda: 0x96, lambda us: None)
+    host.load(images["tx"])
+    chunks = [d & 31 for d in writes if d & 32]
+    recovered = [sum(c << (5*j) for j,c in enumerate(chunks[i:i+5]))
+                 for i in range(0,len(chunks),5)]
+    assert recovered == images["tx"]
+    assert host.run() == 0x96
     rng = random.Random(20261223)
     before = after = 0
     for trial in range(2000):

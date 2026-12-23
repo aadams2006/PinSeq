@@ -150,6 +150,24 @@ async def protocols(dut):
             assert done() == (1 if reject else 0xb6 if read else 0)
         assert int(dut.uio_oe.value) & 15 == 0
 
+    await load(p.jtag([1]*5+[0],[0]*6))
+    for pulse in range(6):
+        for level in (0,2):
+            assert out() & 15 == (8 if pulse < 5 else 0) | level
+            await clock(6)
+    await clock(6)
+    assert done() == 63
+
+    await load(p.pixels(0x113355))
+    for bit in f"{0x113355:024b}":
+        for cycle in range(15):
+            assert out() & 17 == 16 + (cycle < (9 if bit == '1' else 4))
+            await clock()
+    for _ in range(4200):
+        assert out() & 17 == 16
+        await clock()
+    done()
+
     await load([p.event(1)]*64)
     assert out() & 128
     await clock(64)
