@@ -23,6 +23,14 @@ jobs:
         shell: bash
         run: pip install -r test/requirements.txt
 
+      - name: Check timing compiler and examples
+        run: |
+          python examples.py
+          python verify.py
+          python assemble.py
+          iverilog -g2012 -s tb -o /tmp/pinseq src/project.v tb.sv
+          vvp /tmp/pinseq
+
       - name: Run tests
         run: |
           cd test
