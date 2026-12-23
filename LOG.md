@@ -22,3 +22,9 @@ Compared two revisions using YoWASP Yosys 0.72 with the command below.
 Generic primitives are not mapped cell areas. The second design fits an unrolled address and one data byte. A single read port feeds an instruction register, avoiding separate mux trees for the active word and the next outputs. Five 5-bit writes load one word. A single counter handles non-nested loops. A 20-bit watchdog limits any run to about 87 ms to bound stuck waits and branch cycles. P4–P7 report busy, fault, synchronized write echo and full. Host commands pass through two stages. The data bus must remain stable across the strobe.
 
 Verilator replayed the four original checks with updated load widths and status masking. Initial GDS workflow started on GitHub. Physical results must be checked separately for each RTL revision.
+
+## E04 · Compile transitions instead of adding peripherals
+
+UART uses rounded absolute deadlines to limit cumulative phase drift. The earlier 104-cycle constant interval at 115200 baud loses 1/6 clock per bit. A separate RX image arms on low P2 and samples eight bit centers. SPI changes polarity and phase in software. I2C now covers a one-byte write or read and branches to STOP when the address is refused. The low interval reserves three cycles for data hold. SCL release allows two synchronizer clocks. Other examples exercise TMS/TDI vectors, Manchester coding and LED pulses without RTL edits.
+
+The compressor minimizes word count over literal events and flat repeated blocks. For each suffix compare one literal plus the optimal remaining cost against every legal size-m block repeated k times at cost m+1 plus the optimal suffix. Charge the loop instruction's one cycle to the final interval. Disallow conditional, sampled or one-clock tails. This avoids moving the sample instant. Exact matching intentionally leaves opportunities such as variable payload compression unused.
