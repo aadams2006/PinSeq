@@ -46,3 +46,9 @@ Added a standalone trace interpreter that models loop cycle cost and sample posi
 ## E07 · Separate hardware stress from compiler checks
 
 Generate 1,000 transactions directly from xorshift32 seed 0x1234abcd in stress.sv. Compare every pin interval against its input event, including changing direction masks and RX shift history. Leave P2 as input with a constant peer value per interval. Require at least three cycles per interval so the sample sees the new level. Separately run an intentional self-loop for the full watchdog duration. Check the final busy cycle, released pins on timeout, a 65th word and a partial start. Use Icarus in CI to keep the long watchdog test independent of Python callback overhead.
+
+[Stress run](https://github.com/aadams2006/PinSeq/actions/runs/51387716267) passed all 1,000 cases, timeout, overflow and partial-word checks.
+
+## E08 · Symbolic controller check
+
+Use Yosys SAT over 24 clocks from reset with arbitrary pins. Replace both instruction fetch reads in a temporary copy with an unconstrained 25-bit word. This overapproximates instruction values and removes the RAM from the controller proof. The harness checks state bounds, PC validity, stalled intervals, reset, fault isolation and count stability. A 24-step bound can reach execution but cannot reach full memory or watchdog expiry. The long concrete tests exercise those cases. This does not prove memory coherence, protocol timing or analog synchronizer behavior.

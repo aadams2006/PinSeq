@@ -56,3 +56,14 @@ jobs:
             test/tb.fst
             test/results.xml
             test/output/*
+
+  bounded:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install yowasp-yosys==0.72.0.0.post1310
+      - run: python formal.py
