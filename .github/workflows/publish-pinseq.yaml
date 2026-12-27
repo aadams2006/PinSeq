@@ -1,0 +1,49 @@
+name: Publish PinSeq v1.0.0
+on:
+  push:
+    branches: [publish-pinseq-v1.0.0]
+jobs:
+  publish:
+    if: github.repository == 'aadams2006/PinSeq' && github.event.created
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Verify and publish the checked revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=aadams2006/PinSeq
+          export GH_REPO="$repo"
+          rev=3b77766db4910944f9cdcb9b753e3a4f43e278bd
+          for id in 52147120443 52147068539 52147068572; do
+            test "$(gh api repos/$repo/actions/runs/$id --jq '[.head_sha,.conclusion] | join(" ")')" = "$rev success"
+          done
+          gh api repos/$repo/actions/artifacts/17996690759/zip > precheck_reports.zip
+          echo 'a30333fb124471c540b0abde2626368f155704c8cea9cc39c71a7e6317833ab7  precheck_reports.zip' >> SHA256SUMS
+          gh api repos/$repo/actions/artifacts/17994740075/zip > gatelevel_test_results.zip
+          echo '1c6d986543dd1f84139f1a887727919320af057556d58804ed877675faa52753  gatelevel_test_results.zip' >> SHA256SUMS
+          gh api repos/$repo/actions/artifacts/17994156714/zip > tt_submission.zip
+          echo '8f8f7c6844087b256f7f5513c368bf96c6b4ad01dcf66acd9f8cfd697ebff404  tt_submission.zip' >> SHA256SUMS
+          gh api repos/$repo/actions/artifacts/17993892010/zip > gds_render.zip
+          echo '3fca36fa483a0daa553a85b1ecddbf675d9450c5fa5bd4e65c758057885cc1bd  gds_render.zip' >> SHA256SUMS
+          sha256sum -c SHA256SUMS
+          for archive in *.zip; do unzip -tq "$archive"; done
+          cat > notes.md <<'EOF'
+          PinSeq runs UART, SPI, I²C, Manchester, JTAG and LED programs on the same 64-word timed I/O processor. The target is an 8×4 Tiny Tapeout layout in IHP 130 nm CMOS5L at a nominal 12 MHz.
+          
+          ### Verification
+          
+          - [Physical build](https://github.com/aadams2006/PinSeq/actions/runs/52147120443) passed GDS generation, both gate-level tests and Tiny Tapeout precheck.
+          - [RTL and bounded checks](https://github.com/aadams2006/PinSeq/actions/runs/52147068539) and [datasheet build](https://github.com/aadams2006/PinSeq/actions/runs/52147068572) passed on the same revision.
+          - The optional 15-NN compiler test selector found 180 near-capacity images in 300 picks, compared with 22 for random selection. This measures selection yield after training. [Reproduce the experiment](https://github.com/aadams2006/PinSeq/blob/v1.0.0/docs/verification.md#compiler-test-selection).
+          
+          [Programming manual](https://github.com/aadams2006/PinSeq/blob/v1.0.0/docs/programming.md) · [RTL waveforms](https://github.com/aadams2006/PinSeq/blob/v1.0.0/docs/traces.svg)
+          
+          The four ZIP assets are the original workflow archives. Verify them with `sha256sum -c SHA256SUMS`. Results are from simulation and physical design, with no measurements from fabricated silicon.
+          EOF
+          gh release create v1.0.0 --target "$rev" --title 'PinSeq v1.0.0 — Programmable protocol emulator' --notes-file notes.md *.zip SHA256SUMS
+          gh release view v1.0.0 --json url,assets,isDraft,targetCommitish --jq '{url,isDraft,targetCommitish,files:[.assets[]|{name,digest}]}'
+          test "$(gh api repos/$repo/git/ref/tags/v1.0.0 --jq .object.sha)" = "$rev"
