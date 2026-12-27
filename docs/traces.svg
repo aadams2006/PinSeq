@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 852" width="960" height="852" font-family="DejaVu Sans, sans-serif"><title>PinSeq cycle traces from Verilator</title><rect width="960" height="852" fill="#101e30" rx="14"/>
+<text x="25" y="34" fill="#ecf5ff" font-size="23" text-anchor="start">PinSeq   /   RTL simulation</text>
+<text x="931" y="33" fill="#93b3cf" font-size="15" text-anchor="end">12 MHz nominal    •    horizontal scale in clock cycles</text>
+<text x="25" y="78" fill="#ecf5ff" font-size="18" text-anchor="start">01    UART   /   0x53</text>
+<text x="930" y="78" fill="#afc8df" font-size="15" text-anchor="end">115,200 baud    ·    idle, start, eight data bits, stop</text>
+<path d="M160.0 90v34" stroke="#38506c"/>
+<text x="160.0" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">0</text>
+<path d="M228.52 90v34" stroke="#38506c"/>
+<text x="228.52" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">104</text>
+<path d="M297.03 90v34" stroke="#38506c"/>
+<text x="297.03" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">208</text>
+<path d="M366.21 90v34" stroke="#38506c"/>
+<text x="366.21" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">313</text>
+<path d="M434.73 90v34" stroke="#38506c"/>
+<text x="434.73" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">417</text>
+<path d="M503.24 90v34" stroke="#38506c"/>
+<text x="503.24" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">521</text>
+<path d="M571.76 90v34" stroke="#38506c"/>
+<text x="571.76" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">625</text>
+<path d="M640.27 90v34" stroke="#38506c"/>
+<text x="640.27" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">729</text>
+<path d="M708.79 90v34" stroke="#38506c"/>
+<text x="708.79" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">833</text>
+<path d="M777.97 90v34" stroke="#38506c"/>
+<text x="777.97" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">938</text>
+<path d="M846.48 90v34" stroke="#38506c"/>
+<text x="846.48" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">1,042</text>
+<path d="M915.0 90v34" stroke="#38506c"/>
+<text x="915.0" y="142" fill="#a4bcd4" font-size="13" text-anchor="middle">1,146</text>
+<text x="26" y="113" fill="#50dfc0" font-size="15" text-anchor="start">TX</text>
+<path d="M160 97H228.52V116H297.03V97H434.73V116H571.76V97H640.27V116H708.79V97H777.97V116H846.48V97H915.0" stroke="#50dfc0" stroke-width="2.6" fill="none"/>
+<text x="25" y="199" fill="#ecf5ff" font-size="18" text-anchor="start">02    SPI   /   0x96</text>
+<text x="930" y="199" fill="#afc8df" font-size="15" text-anchor="end">Mode 0    ·    1 MHz    ·    MSB first</text>
+<path d="M160.0 211v102" stroke="#38506c"/>
+<text x="160.0" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">0</text>
+<path d="M239.47 211v102" stroke="#38506c"/>
+<text x="239.47" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">12</text>
+<path d="M318.95 211v102" stroke="#38506c"/>
+<text x="318.95" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">24</text>
+<path d="M398.42 211v102" stroke="#38506c"/>
+<text x="398.42" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">36</text>
+<path d="M477.89 211v102" stroke="#38506c"/>
+<text x="477.89" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">48</text>
+<path d="M557.37 211v102" stroke="#38506c"/>
+<text x="557.37" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">60</text>
+<path d="M636.84 211v102" stroke="#38506c"/>
+<text x="636.84" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">72</text>
+<path d="M716.32 211v102" stroke="#38506c"/>
+<text x="716.32" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">84</text>
+<path d="M795.79 211v102" stroke="#38506c"/>
+<text x="795.79" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">96</text>
+<path d="M875.26 211v102" stroke="#38506c"/>
+<text x="875.26" y="331" fill="#a4bcd4" font-size="13" text-anchor="middle">108</text>
+<text x="26" y="234" fill="#50dfc0" font-size="15" text-anchor="start">CS active low</text>
+<path d="M160 218H199.74V237H875.26V218H915.0" stroke="#50dfc0" stroke-width="2.6" fill="none"/>
+<text x="26" y="268" fill="#ffbf66" font-size="15" text-anchor="start">SCLK</text>
+<path d="M160 271H239.47V252H279.21V271H318.95V252H358.68V271H398.42V252H438.16V271H477.89V252H517.63V271H557.37V252H597.11V271H636.84V252H676.58V271H716.32V252H756.05V271H795.79V252H835.53V271H915.0" stroke="#ffbf66" stroke-width="2.6" fill="none"/>
+<text x="26" y="302" fill="#99b9ff" font-size="15" text-anchor="start">MOSI</text>
+<path d="M160 305H199.74V286H279.21V305H438.16V286H517.63V305H597.11V286H756.05V305H915.0" stroke="#99b9ff" stroke-width="2.6" fill="none"/>
+<text x="25" y="388" fill="#ecf5ff" font-size="18" text-anchor="start">03    I²C   /   address ACK</text>
+<text x="930" y="388" fill="#afc8df" font-size="15" text-anchor="end">Peer holds SCL low from cycle 272 to 288</text>
+<path d="M160.0 400v102" stroke="#38506c"/>
+<text x="160.0" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">240</text>
+<path d="M271.85 400v102" stroke="#38506c"/>
+<text x="271.85" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">256</text>
+<path d="M383.7 400v102" stroke="#38506c"/>
+<text x="383.7" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">272</text>
+<path d="M495.56 400v102" stroke="#38506c"/>
+<text x="495.56" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">288</text>
+<path d="M593.43 400v102" stroke="#38506c"/>
+<text x="593.43" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">302</text>
+<path d="M705.28 400v102" stroke="#38506c"/>
+<text x="705.28" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">318</text>
+<path d="M803.15 400v102" stroke="#38506c"/>
+<text x="803.15" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">332</text>
+<path d="M915.0 400v102" stroke="#38506c"/>
+<text x="915.0" y="520" fill="#a4bcd4" font-size="13" text-anchor="middle">348</text>
+<text x="26" y="423" fill="#50dfc0" font-size="15" text-anchor="start">SCL drive low</text>
+<path d="M160 407H173.98V426H271.85V407H383.7V426H593.43V407H705.28V426H915.0" stroke="#50dfc0" stroke-width="2.6" fill="none"/>
+<text x="26" y="457" fill="#ffbf66" font-size="15" text-anchor="start">SCL bus</text>
+<path d="M160 460H173.98V441H271.85V460H495.56V441H593.43V460H705.28V441H915.0" stroke="#ffbf66" stroke-width="2.6" fill="none"/>
+<text x="26" y="491" fill="#99b9ff" font-size="15" text-anchor="start">SDA bus</text>
+<path d="M160 494H593.43V475H614.4V494H803.15V475H915.0" stroke="#99b9ff" stroke-width="2.6" fill="none"/>
+<text x="25" y="576" fill="#ecf5ff" font-size="18" text-anchor="start">04    LOOP   /   eight periods</text>
+<text x="930" y="576" fill="#afc8df" font-size="15" text-anchor="end">Four words    ·    six clocks high, six low, then idle</text>
+<path d="M160.0 588v34" stroke="#38506c"/>
+<text x="160.0" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">0</text>
+<path d="M253.4 588v34" stroke="#38506c"/>
+<text x="253.4" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">12</text>
+<path d="M346.8 588v34" stroke="#38506c"/>
+<text x="346.8" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">24</text>
+<path d="M440.21 588v34" stroke="#38506c"/>
+<text x="440.21" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">36</text>
+<path d="M533.61 588v34" stroke="#38506c"/>
+<text x="533.61" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">48</text>
+<path d="M627.01 588v34" stroke="#38506c"/>
+<text x="627.01" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">60</text>
+<path d="M720.41 588v34" stroke="#38506c"/>
+<text x="720.41" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">72</text>
+<path d="M813.81 588v34" stroke="#38506c"/>
+<text x="813.81" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">84</text>
+<path d="M907.22 588v34" stroke="#38506c"/>
+<text x="907.22" y="640" fill="#a4bcd4" font-size="13" text-anchor="middle">96</text>
+<text x="26" y="611" fill="#50dfc0" font-size="15" text-anchor="start">P0</text>
+<path d="M160 595H206.7V614H253.4V595H300.1V614H346.8V595H393.51V614H440.21V595H486.91V614H533.61V595H580.31V614H627.01V595H673.71V614H720.41V595H767.11V614H813.81V595H860.52V614H915.0" stroke="#50dfc0" stroke-width="2.6" fill="none"/>
+<text x="25" y="695" fill="#ecf5ff" font-size="18" text-anchor="start">05    Watchdog   /   stalled input</text>
+<text x="930" y="695" fill="#afc8df" font-size="15" text-anchor="end">Timeout disables the P0 driver</text>
+<path d="M160.0 707v102" stroke="#38506c"/>
+<text x="160.0" y="827" fill="#a4bcd4" font-size="13" text-anchor="middle">1,048,568</text>
+<path d="M327.78 707v102" stroke="#38506c"/>
+<text x="327.78" y="827" fill="#a4bcd4" font-size="13" text-anchor="middle">1,048,570</text>
+<path d="M495.56 707v102" stroke="#38506c"/>
+<text x="495.56" y="827" fill="#a4bcd4" font-size="13" text-anchor="middle">1,048,572</text>
+<path d="M663.33 707v102" stroke="#38506c"/>
+<text x="663.33" y="827" fill="#a4bcd4" font-size="13" text-anchor="middle">1,048,574</text>
+<path d="M831.11 707v102" stroke="#38506c"/>
+<text x="831.11" y="827" fill="#a4bcd4" font-size="13" text-anchor="middle">1,048,576</text>
+<text x="26" y="730" fill="#50dfc0" font-size="15" text-anchor="start">Busy</text>
+<path d="M160 714H831.11V733H915.0" stroke="#50dfc0" stroke-width="2.6" fill="none"/>
+<text x="26" y="764" fill="#ffbf66" font-size="15" text-anchor="start">Fault</text>
+<path d="M160 767H831.11V748H915.0" stroke="#ffbf66" stroke-width="2.6" fill="none"/>
+<text x="26" y="798" fill="#99b9ff" font-size="15" text-anchor="start">P0 enable</text>
+<path d="M160 782H831.11V801H915.0" stroke="#99b9ff" stroke-width="2.6" fill="none"/>
+</svg>

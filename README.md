@@ -67,6 +67,12 @@ The host programs transactions before execution. Registering the current word ke
 
 The device runs one program at a time. It keeps the last eight samples and has no streaming FIFO. RX firmware assumes an idle line before the start bit. The I²C examples assume one controller. Electrical compatibility, clock-domain margins and device interoperability require board tests.
 
+## Waveforms from RTL simulation
+
+![Five Verilator traces showing UART, SPI, I²C clock stretching, a compressed loop and watchdog release](docs/traces.svg)
+
+In the third panel PinSeq releases SCL at cycle 272. The simulated peripheral holds it low for 16 more clocks, then acknowledges the address with SDA low. The final panel shows a different outcome when a wait never completes. At cycle 1,048,576 the watchdog sets fault and releases P0. See [capture conditions](docs/verification.md#trace-captures).
+
 ## Results
 
 | Experiment | Outcome |
@@ -80,6 +86,12 @@ The device runs one program at a time. It keeps the last eight samples and has n
 ![UART payload matches versus baud mismatch](docs/drift.svg)
 
 The timing sweep uses five byte values and four start phases per offset. The plotted successes count matching payloads. This cannot establish a guaranteed tolerance. See the [raw measurements](docs/drift.csv) and [engineering log](LOG.md) for the measurement method and unsuccessful trials.
+
+### Finding programs near the memory limit
+
+The optional [15-nearest-neighbor selector](ml/boundary.py) picked **180 of 300** synthetic programs that compressed to 61–64 words. Random selection picked 22 and a distinct-event rule picked 57. That is **8.2×** the random yield at equal selection budgets, excluding training. This measures how often compiler tests exercise near-full images. It does not measure RTL coverage or speedup.
+
+Run `python3 ml/boundary.py` for one seed or see the [three-seed comparison](docs/verification.md#compiler-test-selection).
 
 ## Reproduce the checks
 
