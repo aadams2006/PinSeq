@@ -4,7 +4,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 src = Path("src/project.v").read_text()
-assert src.count("store[fetch]") == 2 and src.count("endmodule") == 1
+assert src.count("store[fetch]") == 2 and src.count("endmodule") == 1  
 src = src.replace("store[fetch]", "arbitrary_word")
 src = src.replace(" reg [24:0] store", " (* anyseq *) wire [24:0] arbitrary_word;\n reg [24:0] store")
 properties = """
