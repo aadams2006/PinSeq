@@ -29,11 +29,22 @@ def compress(words):
         raise ValueError("Expected straight-line events")
     n = len(words)
     cost = [0] * (n + 1)
+    # A repeated block must start with the same word. Link occurrences
+    # backwards so candidates still visit shortest periods first on ties.
+    next_equal = [n] * n
+    first = {}
     choice = {}
     for i in reversed(range(n)):
         cost[i] = 1 + cost[i+1]
         choice[i] = (1, 1)
-        for size in range(1, (n-i)//2 + 1):
+        j = next_equal[i] = first.get(words[i], n)
+        first[words[i]] = i
+        limit = (n + i) // 2
+        while j <= limit:
+            size = j - i
+            j = next_equal[j]
+            if size + 1 >= cost[i]:
+                break
             tail = words[i+size-1]
             if tail & 0x300300 or tail >> 10 == 0:
                 continue

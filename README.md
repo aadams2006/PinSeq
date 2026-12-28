@@ -6,13 +6,21 @@
 
 **A 64-word processor for timed digital I/O.** PinSeq runs UART, SPI, I²C, Manchester, LED and JTAG examples by changing the loaded program. Four pins can change direction and value on the same clock. Two synchronized inputs support sampling, level waits and clock stretching.
 
-Designed for the [Jane Street protocol emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) using the [Tiny Tapeout IHP template](https://github.com/TinyTapeout/ttihp-verilog-template) and the 8×4 CMOS5L floorplan. The nominal clock is 12 MHz. [Physical build and precheck](https://github.com/aadams2006/PinSeq/actions/runs/51386103730) · [Programming manual](docs/programming.md) · [Experiments and failures](LOG.md) · [Datasheet](docs/info.md)
+Designed for the [Jane Street protocol emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) at a nominal 12 MHz on 8×4 IHP CMOS5L tiles.
 
-**Physical verification passed.** The [64-word build](https://github.com/aadams2006/PinSeq/actions/runs/51386103730) passed GDS generation, a gate-level smoke test and Tiny Tapeout precheck. The checked RTL is [57563e4](https://github.com/aadams2006/PinSeq/commit/57563e4c47e06546259c569cd8d7651c5ff80d0f). Later commits add software, tests and documentation. See [the measured comparison](LOG.md) for both layouts.
+**[v1.0.0 hardware release](https://github.com/aadams2006/PinSeq/releases/tag/v1.0.0)** · [Physical build](https://github.com/aadams2006/PinSeq/actions/runs/52147120443) · [Programming manual](docs/programming.md) · [Datasheet](docs/info.md)
 
-[Submission archive](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17691230301) · [Layout render](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17689623427) · [Precheck reports](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17695545635) · [Gate test output](https://github.com/aadams2006/PinSeq/actions/runs/51386103730/artifacts/17690827607)
+The release includes the submission archive, layout render, precheck reports and gate results. GDS generation, both gate tests and Tiny Tapeout precheck passed on commit `3b77766`. The compiler and test improvements on main use the same RTL.
 
-GitHub may require sign-in for downloads. Artifacts expire. The GDS workflow can regenerate them.
+## Repository map
+
+| Task | Start here |
+| --- | --- |
+| Compile and load programs | [Examples](examples.py) · [Compiler](pinseq.py) · [Assembler](assemble.py) · [Host driver](host.py) |
+| Inspect the chip | [RTL and physical configuration](src/) · [Pinout](info.yaml) |
+| Run checks | [Regression](regress.sh) · [SystemVerilog benches](test/benches/) · [cocotb](test/test.py) · [Bounded checks](formal.py) |
+| Explore ML and measurements | [Test selector](ml/boundary.py) · [Benchmarks](benchmarks/) · [Verification notes](docs/verification.md) |
+| Follow design decisions | [Engineering log](LOG.md) · [Protocol contracts](docs/programming.md#protocol-contracts) |
 
 ## Try a program
 
@@ -87,11 +95,17 @@ In the third panel PinSeq releases SCL at cycle 272. The simulated peripheral ho
 
 The timing sweep uses five byte values and four start phases per offset. The plotted successes count matching payloads. This cannot establish a guaranteed tolerance. See the [raw measurements](docs/drift.csv) and [engineering log](LOG.md) for the measurement method and unsuccessful trials.
 
-### Finding programs near the memory limit
+### Compiler performance and ML-guided tests
 
-The optional [15-nearest-neighbor selector](ml/boundary.py) picked **180 of 300** synthetic programs that compressed to 61–64 words. Random selection picked 22 and a distinct-event rule picked 57. That is **8.2×** the random yield at equal selection budgets, excluding training. This measures how often compiler tests exercise near-full images. It does not measure RTL coverage or speedup.
+Indexing equal events reduced median compile time for 500 mixed synthetic programs from 319 ms to 21 ms locally. All 6,580 comparisons against v1.0.0 returned identical words or rejection messages.
 
-Run `python3 ml/boundary.py` for one seed or see the [three-seed comparison](docs/verification.md#compiler-test-selection).
+The [size model](ml/size_model.py) selected **798 near-full images in 1,000 picks** across ten seeds. A rule based on distinct transitions found 664 and the earlier 15-NN model found 600. A hit means 61–64 words after compression. [Benchmark methods and results](benchmarks/README.md)
+
+```sh
+python3 ml/boundary.py          # Compare all five selectors
+python3 ml/boundary.py --exact  # Target exactly 64 words
+python3 ml/boundary.py --rtl    # Replay loadable model picks against the RTL
+```
 
 ## Reproduce the checks
 
