@@ -124,4 +124,4 @@ The original directed suite also runs with a C++20 compiler, make, `pip install 
 
 ## License and authorship
 
-Apache-2.0. This project was developed with substantial assistance from OpenAI ChatGPT/Codex. The assistant proposed the architecture, wrote and revised RTL, compilers, driver, verification code, workflows and documentation, ran tools and interpreted failures. The design uses Tiny Tapeout's configuration, workflow and testbench scaffolding. No fabricated-silicon measurements are claimed.
+Apache-2.0. This project was developed with some assistance from ChatGPT/Codex. The assistant revised RTL, compilers, driver, verification code, workflows and documentation, ran tools and interpreted failures. The design uses Tiny Tapeout's configuration, workflow and testbench scaffolding.
